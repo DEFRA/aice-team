@@ -51,7 +51,7 @@ All Python projects must be packaged as an installable package even if the proje
 
 #### 1.2.3 Project Structure
 A standard AICE Python project should have the following basic structure:
-```
+```text
 my_project/
 ├── app/
 │   └── entrypoints/
@@ -111,7 +111,7 @@ exclude-newer = "1 week"
 Dependabot must be configured in `.github/dependabot.yml`. This is a complete example, adapted from [rpa-ai-guidance-hub-search](https://github.com/DEFRA/rpa-ai-guidance-hub-search/blob/main/.github/dependabot.yml), with the `cooldown` matching `exclude-newer`.
 
 > [!NOTE]
-> **Use PR groups for every ecosystem entry.** Each `groups` entry bundles all routine updates into a single PR per Dependabot run, keeping steady upkeep rather than one pull request per dependency. This is essential for the `docker` ecosystem, where every opened Docker PR triggers CI that rebuilds and publishes an image — grouping means one standard upgrade produces a single PR and a single image rebuild rather than many near-identical pull requests and Docker images.
+> **Use PR groups for every ecosystem entry.** Each `groups` entry bundles all routine updates into a single PR per Dependabot run, so you get one pull request instead of one per dependency. Grouping keeps multiple dependency upgrades to a single PR and a single image rebuild.
 
 ```yaml
 version: 2
@@ -342,6 +342,6 @@ ignore_missing_imports = true
 ```
 
 ## Contributions
-If you would like to contribute to this style guide, please open a pull request on the Defra AICE Team GitHub (https://github.com/DEFRA/aice-team) repository.
+If you would like to contribute to this style guide, please open a pull request on the [Defra AICE Team GitHub](https://github.com/DEFRA/aice-team) repository.
 
 For anything that is not covered by this style guide, we recommend following the [GDS Python style guide](https://gds-way.digital.cabinet-office.gov.uk/manuals/programming-languages/python/python.html) and staying consistent with the existing codebase. If alignment across AICE is required, please raise an issue in [Defra AICE Team GitHub](https://github.com/DEFRA/aice-team/issues).

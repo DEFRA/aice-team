@@ -17,5 +17,7 @@ Apply the style guide to all aspects of the task, including but not limited to:
 - Declaring images literally in `FROM` (never via `ARG`) so Dependabot can detect them
 - Multi-stage builds sharing a single pinned `base` stage
 - Docker Compose image pinning
+- Publishing Compose ports on `127.0.0.1`
+- Debugging through an opt-in Compose override, never in the default Compose file or `Dockerfile`
 - Dependabot configuration for the `docker` and `docker-compose` ecosystems
 - CI enforcement in `scripts/check-unpinned-dependencies.sh`
