@@ -15,6 +15,8 @@ This page outlines the style guide / conventions for Dockerfiles and Docker Comp
     - [1.1.2 Declare Images Directly in `FROM`](#112-declare-images-directly-in-from)
     - [1.1.3 Multi-stage Builds](#113-multi-stage-builds)
   - [1.2 Docker Compose](#12-docker-compose)
+    - [1.2.1 Publish Ports on Localhost](#121-publish-ports-on-localhost)
+    - [1.2.2 Debugging](#122-debugging)
   - [1.3 Finding a Digest](#13-finding-a-digest)
   - [1.4 Dependabot](#14-dependabot)
   - [1.5 Enforcing the Rules in CI](#15-enforcing-the-rules-in-ci)
@@ -67,7 +69,7 @@ ARG BASE_VERSION=2.9.0-node24.11.0
 FROM defradigital/node-development:${BASE_VERSION} AS base
 ```
 
-`ARG` remains fine for values that are not image references, such as `PORT` and `PORT_DEBUG`.
+`ARG` remains fine for values that are not image references, such as `PORT`.
 
 #### 1.1.3 Multi-stage Builds
 
@@ -100,6 +102,52 @@ services:
 Avoid digest-only references with the version in a trailing comment (`image@sha256:<digest> # 7.0.28`). The comment is not understood by Dependabot, so it cannot tell which version you are on.
 
 Services that are built locally (`build:`) take their base image from the `Dockerfile` and are covered by [1.1](#11-base-images).
+
+#### 1.2.1 Publish Ports on Localhost
+
+Publish every Compose port on `127.0.0.1`.
+
+Do this:
+
+```yaml
+services:
+  redis:
+    ports:
+      - '127.0.0.1:6379:6379'
+```
+
+Not this:
+
+```yaml
+services:
+  redis:
+    ports:
+      - '6379:6379'
+```
+
+#### 1.2.2 Debugging
+
+Keep the debugger out of the default Compose file. Put it in an override file and opt in when needed:
+
+```sh
+docker compose -f compose.yaml -f compose.debug.yaml up --build
+```
+
+In the override, call `node` directly rather than through an npm script. The inspector must listen on `0.0.0.0` inside the container, and the port must be published on `127.0.0.1`:
+
+```yaml
+services:
+  my-service:
+    command: ['node', '--inspect-brk=0.0.0.0:9229', '--use-strict', 'src']
+    environment:
+      AWS_EMF_ENVIRONMENT: Local
+    ports:
+      - '127.0.0.1:9229:9229'
+```
+
+If the command replaces an npm script, set any environment variables that script used under `environment:`.
+
+Do not `EXPOSE` the debug port in the `Dockerfile`, or pass it in as a `PORT_DEBUG` build argument.
 
 ### 1.3 Finding a Digest
 

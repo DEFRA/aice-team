@@ -20,3 +20,4 @@ Apply the style guide to all aspects of the task, including but not limited to:
 - Source file conventions (naming, indentation, semicolons, line length)
 - Variable declarations, functions, strings, and classes
 - JSDoc documentation
+- Debug scripts that bind the inspector to localhost

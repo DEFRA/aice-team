@@ -51,7 +51,7 @@ All Python projects must be packaged as an installable package even if the proje
 
 #### 1.2.3 Project Structure
 A standard AICE Python project should have the following basic structure:
-```
+```text
 my_project/
 ├── app/
 │   └── entrypoints/
