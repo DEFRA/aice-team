@@ -7,7 +7,7 @@ title: JavaScript Code Review Standards
 
 This page outlines how a review of JavaScript code should be conducted within the Defra AICE team — what to flag, at what severity, and how to phrase it. It does not say what the code itself should look like; for that, see the [AICE JavaScript Style Guide](../../javascript-style-guide/references/javascript-style-guide.md) and the [AICE JavaScript Testing Standards](../../javascript-testing-standards/references/javascript-testing-standards.md).
 
-This guide applies whenever an AI reviewer — GitHub Copilot Reviews, or an agent using the AICE `review-standards` skill — reviews a JavaScript pull request for a Defra AICE project.
+This guide applies whenever an AI reviewer — GitHub Copilot Reviews, or an agent using the AICE `javascript-review-standards` skill — reviews a JavaScript pull request for a Defra AICE project.
 
 ## Table of Contents
 

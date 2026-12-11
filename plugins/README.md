@@ -53,11 +53,14 @@ plugins/<language>/
 
 The style guide source of truth lives in [`style-guides/`](../style-guides/). Each plugin's style-guide skill carries a **copy** under `plugins/<language>/skills/<language>-style-guide/references/` so that the plugin works correctly when installed remotely (where the rest of the repo is unavailable).
 
-Sync is automated:
+To update a style guide, edit the file in `style-guides/` and then run:
 
-- **On pull request**: the [`check-style-guide-sync`](../.github/workflows/check-style-guide-sync.yml) workflow fails if a skill's `references/` copy is out of date with `style-guides/`.
+```sh
+scripts/sync_style_guides.py          # write the changes into the plugins
+scripts/sync_style_guides.py --check  # report drift only (exits 1 if out of sync)
+```
 
-To update a style guide, edit the file in `style-guides/` and copy the change into the corresponding `plugins/<language>/skills/<language>-style-guide/references/` file. Do **not** edit the copies in `plugins/*/skills/*-style-guide/references/` directly.
+The script holds the source-to-plugin mapping, rewrites links between guides in the same plugin so they resolve when installed remotely, and fails if a file in `style-guides/` has no mapping. Add a line to `MAPPINGS` when adding a new guide or skill. `scripts/check-style-guide-sync.sh` runs the `--check` mode for CI. Do **not** edit the copies in `plugins/*/skills/*/references/` directly.
 
 > **Why not symlinks?** Symlinks work locally but break when a plugin is installed from a remote repository (`copilot plugin install OWNER/REPO:path`), because the symlink target does not exist in the installed copy.
 

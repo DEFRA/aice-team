@@ -19,7 +19,6 @@ This page outlines the style guide / conventions for Dockerfiles and Docker Comp
     - [1.2.2 Debugging](#122-debugging)
   - [1.3 Finding a Digest](#13-finding-a-digest)
   - [1.4 Dependabot](#14-dependabot)
-  - [1.5 Enforcing the Rules in CI](#15-enforcing-the-rules-in-ci)
 - [Contributions](#contributions)
 
 ## 1 Docker Project Rules
@@ -213,14 +212,6 @@ The `cooldown` mirrors the rule we apply to language dependencies in the [Python
 If a project keeps Dockerfiles or Compose files outside the repository root, list each location with `directories` instead of `directory`. After setting this up, confirm Dependabot actually opens (or lists as up to date) each file under **Insights → Dependency graph → Dependabot**; an unparsed file fails silently.
 
 See [Python](./python.md#141-dependency-updates), [JavaScript](./javascript.md#141-dependency-updates) and [GitHub Actions](./github-actions.md#13-third-party-actions) for the `uv`, `npm` and `github-actions` ecosystem entries that sit alongside these in the same file.
-
-### 1.5 Enforcing the Rules in CI
-
-Add checks to the existing `scripts/check-unpinned-dependencies.sh` (see the [GitHub Actions style guide](./github-actions.md#143-unpinned-dependency-check)) so the rules above are enforced rather than relying on review. As a minimum it should fail when:
-
-- a `FROM` line (other than `FROM scratch` or `FROM <earlier stage>`) has no tag, or uses `latest`;
-- a `FROM` line contains `${`, i.e. the image is built from an `ARG`;
-- an `image:` line in a Compose file has no `@sha256:` digest.
 
 ## Contributions
 

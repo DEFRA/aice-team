@@ -158,7 +158,8 @@ You must use the `min-release-age` option in npm to prevent newly released versi
 
 Dependabot must be configured in `.github/dependabot.yml`. This is a complete example, adapted from [rpa-ai-guidance-hub-ui](https://github.com/DEFRA/rpa-ai-guidance-hub-ui/blob/main/.github/dependabot.yml), with a `cooldown` matching `min-release-age`.
 
-**Use PR groups for every ecosystem entry.** Each `groups` entry bundles all routine updates into a single PR per Dependabot run, keeping steady upkeep rather than one pull request per dependency. This is essential for the `docker` ecosystem, where every opened Docker PR triggers CI that rebuilds and publishes an image — grouping means one standard upgrade produces a single PR and a single image rebuild rather than many near-identical pull requests and Docker images.
+> [!NOTE]
+> **Use PR groups for every ecosystem entry.** Each `groups` entry bundles all routine updates into a single PR per Dependabot run, so you get one pull request instead of one per dependency. Grouping keeps multiple dependency upgrades to a single PR and a single image rebuild.
 
 ```yaml
 version: 2
@@ -327,7 +328,7 @@ function add(a, b) {
 
 ### 1.6 Debugging
 
-npm scripts that start the Node.js inspector must listen on localhost only. Never bind it to `0.0.0.0` in a script.
+npm scripts that start the Node.js inspector must listen on localhost only.
 
 Do this:
 
@@ -335,16 +336,6 @@ Do this:
 {
   "scripts": {
     "server:debug": "node --inspect-brk=127.0.0.1:9229 ./src/index.js"
-  }
-}
-```
-
-Not this:
-
-```json
-{
-  "scripts": {
-    "server:debug": "node --inspect-brk=0.0.0.0 ./src/index.js"
   }
 }
 ```
